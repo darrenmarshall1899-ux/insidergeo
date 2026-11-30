@@ -8,6 +8,19 @@
   <meta property="og:title" content="GeoInsider | Independent Geopolitical Analysis" />
   <meta property="og:description" content="Real-time conflict analysis, OSINT methodology, and deep-dive case studies on Middle East, Iran-USA tensions, and global military affairs." />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.insidergeo.com/" />
+  <meta property="og:site_name" content="GeoInsider" />
+  <meta property="og:image" content="https://www.insidergeo.com/img/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="GeoInsider — independent geopolitical analysis and OSINT" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@InsiderGeo" />
+  <meta name="twitter:title" content="GeoInsider | Independent Geopolitical Analysis" />
+  <meta name="twitter:description" content="Real-time conflict analysis, OSINT methodology, and deep-dive case studies on geopolitics and military affairs." />
+  <meta name="twitter:image" content="https://www.insidergeo.com/img/og-cover.png" />
+  <link rel="canonical" href="https://www.insidergeo.com/" />
+  <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -90,6 +103,7 @@
         <ul class="nav__links" role="list">
           <li><a href="#about">About</a></li>
           <li><a href="#case-studies">Case Studies</a></li>
+          <li><a href="#newsletter">Newsletter</a></li>
           <li><a href="#vision">Vision</a></li>
           <li><a href="#reach">Media</a></li>
           <li><a href="#contact">Contact</a></li>
@@ -119,6 +133,7 @@
       <div class="nav__mobile" role="list">
         <a href="#about">About</a>
         <a href="#case-studies">Case Studies</a>
+        <a href="#newsletter">Newsletter</a>
         <a href="#archive">Archive</a>
         <a href="#vision">Vision</a>
         <a href="#methodology">Methodology</a>
@@ -158,18 +173,18 @@
           Read Case Studies
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
-        <a href="#archive" class="btn-secondary">
-          Browse Archive
+        <a href="#newsletter" class="btn-secondary">
+          Get the Newsletter
         </a>
       </div>
 
       <div class="hero__stats reveal reveal-delay-4">
         <div class="hero-stat">
-          <div class="stat__number" data-count="81" data-suffix=".3K">81.3K</div>
+          <div class="stat__number" data-count="89" data-suffix=".1K">89.1K</div>
           <div class="stat__label">X / Twitter Followers</div>
         </div>
         <div class="hero-stat">
-          <div class="stat__number" data-count="25" data-suffix=".7K">25.7K</div>
+          <div class="stat__number" data-count="26" data-suffix=".4K">26.4K</div>
           <div class="stat__label">Posts Published</div>
         </div>
 
@@ -179,8 +194,6 @@
         </div>
       </div>
 
-      <p class="case-grid__empty" id="case-grid-empty">No articles match this filter.</p>
-    
     </div>
   </div>
 </section>
@@ -212,9 +225,9 @@
     <div class="case-grid" id="case-grid">
 
       <!-- 1 — Nov 30, 2026 · LATEST · featured -->
-      <article data-tags="nato" class="case-card case-card--featured reveal" onclick="window.location.href='case-studies/spain-right-turn.html'" style="cursor:pointer;">
+      <article data-tags="nato" class="case-card case-card--featured reveal">
         <div class="case-tag">Spain · NATO · Israel · Morocco · Elections</div>
-        <h3>After Sánchez: What Spain’s Right Turn Means for NATO, Israel and the Strait</h3>
+        <h3><a href="case-studies/spain-right-turn.html" class="case-card__link">After Sánchez: What Spain’s Right Turn Means for NATO, Israel and the Strait</a></h3>
         <p>Spain’s new majority will change its tone with Washington and Israel within weeks. The spending number and the Morocco file are where it gets hard.</p>
         <div class="case-card__meta">
           <span class="case-date">Nov 30, 2026</span>
@@ -223,9 +236,9 @@
       </article>
 
       <!-- 2 — Nov 27, 2026 -->
-      <article data-tags="russia africa" class="case-card reveal reveal-delay-1" onclick="window.location.href='case-studies/russia-arms-africa.html'" style="cursor:pointer;">
+      <article data-tags="russia africa" class="case-card reveal reveal-delay-1">
         <div class="case-tag">Russia · Libya · Africa Corps · Mediterranean · OSINT</div>
-        <h3>Why Russia Still Ships Arms to Africa While It Fights in Ukraine</h3>
+        <h3><a href="case-studies/russia-arms-africa.html" class="case-card__link">Why Russia Still Ships Arms to Africa While It Fights in Ukraine</a></h3>
         <p>For a little over a month we’ve been tracking two Russian convoys together with @SONARROW_OSINT. The first reached Benghazi, where Ukrainian sea drones sank the corvette MERKURY; the second turned around. Why Russia, deep in a war of attrition, still runs escorted military convoys to North Africa.</p>
         <div class="case-card__meta">
           <span class="case-date">Nov 27, 2026</span>
@@ -234,9 +247,9 @@
       </article>
 
       <!-- 3 — Oct 26, 2026 -->
-      <article data-tags="disinformation" class="case-card reveal reveal-delay-1" onclick="window.location.href='case-studies/russian-bots-france.html'" style="cursor:pointer;">
+      <article data-tags="disinformation" class="case-card reveal reveal-delay-1">
         <div class="case-tag">France · Russia · Disinformation · Protests · OSINT</div>
-        <h3>Russian bots were working France's protests. Plenty of others pushed the migration story too</h3>
+        <h3><a href="case-studies/russian-bots-france.html" class="case-card__link">Russian bots were working France's protests. Plenty of others pushed the migration story too</a></h3>
         <p>Russian-linked networks were busy around France's October unrest, before the riots and after. But when the story got retold abroad as a migration story, they had plenty of company. What's documented, what's assumed, and what nobody has shown yet.</p>
         <div class="case-card__meta">
           <span class="case-date">Oct 26, 2026</span>
@@ -245,9 +258,9 @@
       </article>
 
       <!-- 3 — Oct 11, 2026 -->
-      <article data-tags="russia energy" class="case-card reveal reveal-delay-1" onclick="window.location.href='case-studies/trump-wall-street.html'" style="cursor:pointer;">
+      <article data-tags="russia energy" class="case-card reveal reveal-delay-1">
         <div class="case-tag">USA · Russia · Sanctions · Energy · Markets</div>
-        <h3>Are We Looking at Trump’s Foreign Policy Through the Wrong Screen?</h3>
+        <h3><a href="case-studies/trump-wall-street.html" class="case-card__link">Are We Looking at Trump’s Foreign Policy Through the Wrong Screen?</a></h3>
         <p>Trump announced a Russian diesel deal and futures fell before a single barrel arrived. Wall Street, Russian diesel, and a different way of understanding his decisions: is the market a scoreboard, or part of the feedback he uses to decide what comes next?</p>
         <div class="case-card__meta">
           <span class="case-date">Oct 11, 2026</span>
@@ -256,9 +269,9 @@
       </article>
 
       <!-- 2 — Sep 20, 2026 -->
-      <article data-tags="iran" class="case-card reveal reveal-delay-1" onclick="window.location.href='case-studies/yemen-explained.html'" style="cursor:pointer;">
+      <article data-tags="iran" class="case-card reveal reveal-delay-1">
         <div class="case-tag">Yemen · Houthis · Red Sea · Shipping · Iran</div>
-        <h3>Yemen Explained: How the Houthis Ended Up Sitting on the World's Other Oil Chokepoint</h3>
+        <h3><a href="case-studies/yemen-explained.html" class="case-card__link">Yemen Explained: How the Houthis Ended Up Sitting on the World's Other Oil Chokepoint</a></h3>
         <p>In three days in early September the Houthis took nearly the whole Red Sea coast plus the islands at the mouth of Bab el-Mandeb — at the exact moment Hormuz was already shut. Who's fighting, what they can actually do with the weapons they have, and where this realistically goes.</p>
         <div class="case-card__meta">
           <span class="case-date">Sep 20, 2026</span>
@@ -267,9 +280,9 @@
       </article>
 
       <!-- 2 — Aug 15, 2026 -->
-      <article data-tags="asia" class="case-card reveal reveal-delay-1" onclick="window.location.href='case-studies/auf-afghanistan.html'" style="cursor:pointer;">
+      <article data-tags="asia" class="case-card reveal reveal-delay-1">
         <div class="case-tag">Afghanistan · Taliban · Insurgency · Central Asia</div>
-        <h3>A New War Is Starting in the Taliban's Backyard</h3>
+        <h3><a href="case-studies/auf-afghanistan.html" class="case-card__link">A New War Is Starting in the Taliban's Backyard</a></h3>
         <p>The Afghan United Front began publicly claiming armed operations on August 1, attacking Taliban forces in Kandahar and Helmand — the movement's core territory. What the record shows, what it doesn't, and what to watch next.</p>
         <div class="case-card__meta">
           <span class="case-date">Aug 15, 2026</span>
@@ -278,9 +291,9 @@
       </article>
 
       <!-- 3 — Aug 2, 2026 -->
-      <article data-tags="europe" class="case-card reveal reveal-delay-2" onclick="window.location.href='case-studies/ceuta-watchers.html'" style="cursor:pointer;">
+      <article data-tags="europe" class="case-card reveal reveal-delay-2">
         <div class="case-tag">Spain · Morocco · Intelligence · Migration · EU</div>
-        <h3>If the Watchers Were Real: Reading the Ceuta Intelligence Claim</h3>
+        <h3><a href="case-studies/ceuta-watchers.html" class="case-card__link">If the Watchers Were Real: Reading the Ceuta Intelligence Claim</a></h3>
         <p>Spanish outlet reports that Moroccan intelligence officers were in the crowds that entered Ceuta, there to watch how Spain responded. A careful reading of what the claim says, what it doesn't, and why confirmation would change public understanding more than policy.</p>
         <div class="case-card__meta">
           <span class="case-date">Aug 2, 2026</span>
@@ -289,9 +302,9 @@
       </article>
 
       <!-- 4 — Jul 14, 2026 -->
-      <article data-tags="iran" class="case-card reveal reveal-delay-1" onclick="window.location.href='case-studies/hormuz-enforcement.html'" style="cursor:pointer;">
+      <article data-tags="iran" class="case-card reveal reveal-delay-1">
         <div class="case-tag">Iran · USA · Hormuz · Naval · Gulf</div>
-        <h3>The Hormuz Truce Has Collapsed Into a War of Enforcement</h3>
+        <h3><a href="case-studies/hormuz-enforcement.html" class="case-card__link">The Hormuz Truce Has Collapsed Into a War of Enforcement</a></h3>
         <p>The United States is dismantling Iran's coastal strike network and restoring a naval blockade. Tehran is attacking commercial shipping and US bases across the Gulf. The fight is no longer about saving the ceasefire.</p>
         <div class="case-card__meta">
           <span class="case-date">Jul 14, 2026</span>
@@ -300,9 +313,9 @@
       </article>
 
       <!-- 3 — Jul 4, 2026 -->
-      <article data-tags="russia" class="case-card reveal reveal-delay-1" onclick="window.location.href='case-studies/shadow-fleet-med.html'" style="cursor:pointer;">
+      <article data-tags="russia" class="case-card reveal reveal-delay-1">
         <div class="case-tag">Russia · Sanctions · Mediterranean · Naval</div>
-        <h3>Russia's Shadow Fleet: The New Mediterranean Front</h3>
+        <h3><a href="case-studies/shadow-fleet-med.html" class="case-card__link">Russia's Shadow Fleet: The New Mediterranean Front</a></h3>
         <p>How does Russia's shadow fleet work once it leaves Russian ports? Why is the Mediterranean becoming increasingly important? And could Operation IRINI become one of Europe's most effective tools against sanctions evasion?</p>
         <div class="case-card__meta">
           <span class="case-date">Jul 4, 2026</span>
@@ -311,9 +324,9 @@
       </article>
 
       <!-- 3 — Jul 4, 2026 -->
-      <article data-tags="africa" class="case-card reveal reveal-delay-1" onclick="window.location.href='case-studies/mali-july4.html'" style="cursor:pointer;">
+      <article data-tags="africa" class="case-card reveal reveal-delay-1">
         <div class="case-tag">Mali · Sahel · Armed Groups · Africa</div>
-        <h3>Mali's Five-Point Attack Was Not a Land Grab. It Was a Stress Test.</h3>
+        <h3><a href="case-studies/mali-july4.html" class="case-card__link">Mali's Five-Point Attack Was Not a Land Grab. It Was a Stress Test.</a></h3>
         <p>Anefis, Aguelhok, Gao, Sévaré and Kenieroba were all hit at the same time. The attacks do not yet prove a single centrally commanded offensive or a confirmed territorial collapse — but they show something strategically dangerous for Bamako.</p>
         <div class="case-card__meta">
           <span class="case-date">Jul 4, 2026</span>
@@ -322,9 +335,9 @@
       </article>
 
       <!-- 3 — Jun 30, 2026 -->
-      <article data-tags="iran" class="case-card reveal reveal-delay-1" onclick="window.location.href='case-studies/baghdad-fajr.html'" style="cursor:pointer;">
+      <article data-tags="iran" class="case-card reveal reveal-delay-1">
         <div class="case-tag">Iraq · Middle East · Geopolitics · Corruption</div>
-        <h3>Baghdad's Dawn Crackdown: An Anti-Corruption Sweep, or a Purge of the Sunni Network the Gulf and Turkey Rely On?</h3>
+        <h3><a href="case-studies/baghdad-fajr.html" class="case-card__link">Baghdad's Dawn Crackdown: An Anti-Corruption Sweep, or a Purge of the Sunni Network the Gulf and Turkey Rely On?</a></h3>
         <p>Before dawn on June 28, Counter-Terrorism Service units sealed Baghdad's Green Zone and made dozens of arrests. The charges are mostly real. The selection is political.</p>
         <div class="case-card__meta">
           <span class="case-date">Jun 30, 2026 · Analysis</span>
@@ -333,9 +346,9 @@
       </article>
 
       <!-- 2 — Jun 28, 2026 -->
-      <article data-tags="russia" class="case-card reveal reveal-delay-1" onclick="window.location.href='case-studies/kuril-islands.html'" style="cursor:pointer;">
+      <article data-tags="russia" class="case-card reveal reveal-delay-1">
         <div class="case-tag">Russia · Japan · Pacific · Naval Strategy</div>
-        <h3>The Kuril Islands: Naval Gateway, Disputed Territory, Frozen Conflict</h3>
+        <h3><a href="case-studies/kuril-islands.html" class="case-card__link">The Kuril Islands: Naval Gateway, Disputed Territory, Frozen Conflict</a></h3>
         <p>Nearly 80 years after WWII, Russia and Japan still haven't signed a peace treaty over four islands. Today, the Kurils are a military stronghold, a key naval gateway, and one of the Pacific's most strategic island chains.</p>
         <div class="case-card__meta">
           <span class="case-date">Jun 28, 2026</span>
@@ -344,9 +357,9 @@
       </article>
 
       <!-- 2 — Jun 25, 2026 -->
-      <article data-tags="europe russia" class="case-card reveal reveal-delay-1" onclick="window.location.href='case-studies/romania-moldova-disinfo.html'" style="cursor:pointer;">
+      <article data-tags="europe russia" class="case-card reveal reveal-delay-1">
         <div class="case-tag">Romania · Moldova · Disinformation · Kremlin</div>
-        <h3>Romania, Moldova and the Kremlin Disinformation Playbook</h3>
+        <h3><a href="case-studies/romania-moldova-disinfo.html" class="case-card__link">Romania, Moldova and the Kremlin Disinformation Playbook</a></h3>
         <p>Before you share the claim that "Romania is advancing a bill to unify with Moldova," read this. The story is being used by the Kremlin to push the narrative that Romania wants to "annex" Moldova.</p>
         <div class="case-card__meta">
           <span class="case-date">Jun 25, 2026</span>
@@ -355,9 +368,9 @@
       </article>
 
       <!-- 2 — Jun 23, 2026 -->
-      <article data-tags="iran energy" class="case-card reveal reveal-delay-1" onclick="window.location.href='case-studies/hormuz-payments.html'" style="cursor:pointer;">
+      <article data-tags="iran energy" class="case-card reveal reveal-delay-1">
         <div class="case-tag">Iran · Oman · Strait of Hormuz · Maritime Law</div>
-        <h3>How Iran and Oman Could Normalize Payments for Crossing Hormuz</h3>
+        <h3><a href="case-studies/hormuz-payments.html" class="case-card__link">How Iran and Oman Could Normalize Payments for Crossing Hormuz</a></h3>
         <p>Tehran and Muscat are not openly proposing a toll. They are building the possible legal architecture for ships to pay without formally paying for the right of passage.</p>
         <div class="case-card__meta">
           <span class="case-date">Jun 23, 2026</span>
@@ -366,9 +379,9 @@
       </article>
 
       <!-- 2 — Jun 22, 2026 · Substack -->
-      <article data-tags="nato" class="case-card reveal reveal-delay-1" onclick="window.location.href='case-studies/beyond-kswarm.html'" style="cursor:pointer;">
+      <article data-tags="nato" class="case-card reveal reveal-delay-1">
         <div class="case-tag">NATO · Europe · Drone · Defense</div>
-        <h3>Beyond K-SWARM: The Leonardo-Baykar Axis and the New Architecture of European Air Power</h3>
+        <h3><a href="case-studies/beyond-kswarm.html" class="case-card__link">Beyond K-SWARM: The Leonardo-Baykar Axis and the New Architecture of European Air Power</a></h3>
         <p>The K-SWARM trials are not just an engineering milestone — they are Europe's most politically dense attempt to close its unmanned combat-air gap through Italian-Turkish industrial convergence.</p>
         <div class="case-card__meta">
           <span class="case-date">Jun 22, 2026 · Substack</span>
@@ -377,9 +390,9 @@
       </article>
 
       <!-- 2 — Jun 22, 2026 -->
-      <article data-tags="nato" class="case-card reveal reveal-delay-1" onclick="window.location.href='case-studies/kswarm-leonardo-baykar.html'" style="cursor:pointer;">
+      <article data-tags="nato" class="case-card reveal reveal-delay-1">
         <div class="case-tag">NATO · Europe · Drone · Defense</div>
-        <h3>K-SWARM: Leonardo and Baykar's First Integrated Flight</h3>
+        <h3><a href="case-studies/kswarm-leonardo-baykar.html" class="case-card__link">K-SWARM: Leonardo and Baykar's First Integrated Flight</a></h3>
         <p>A Leonardo M-346FA and the KIZILELMA UCAV flew together in live formation at Çorlu. An important milestone — but not yet an operational loyal-wingman capability.</p>
         <div class="case-card__meta">
           <span class="case-date">Jun 22, 2026</span>
@@ -388,9 +401,9 @@
       </article>
 
       <!-- 2 — Jun 18, 2026 -->
-      <article data-tags="energy nato" class="case-card reveal reveal-delay-1" onclick="window.location.href='case-studies/romania-blacksea.html'" style="cursor:pointer;">
+      <article data-tags="energy nato" class="case-card reveal reveal-delay-1">
         <div class="case-tag">Energy · NATO</div>
-        <h3>Romania's Black Sea Gas Project: The EU's Largest and NATO's Grey Zone</h3>
+        <h3><a href="case-studies/romania-blacksea.html" class="case-card__link">Romania's Black Sea Gas Project: The EU's Largest and NATO's Grey Zone</a></h3>
         <p>Romania is building Neptune Deep — the EU's largest gas project. It sits in a NATO grey zone that the alliance cannot afford to ignore.</p>
         <div class="case-card__meta">
           <span class="case-date">Jun 18, 2026 · 69 Likes</span>
@@ -399,9 +412,9 @@
       </article>
 
       <!-- 3 — Jun 13, 2026 -->
-      <article data-tags="disinformation" class="case-card reveal reveal-delay-2" onclick="window.location.href='case-studies/bioweapons-disinfo.html'" style="cursor:pointer;">
+      <article data-tags="disinformation" class="case-card reveal reveal-delay-2">
         <div class="case-tag">OSINT · Disinformation</div>
-        <h3>Russian Propaganda vs. US Intelligence: Debunking the Bioweapons Labs Claim</h3>
+        <h3><a href="case-studies/bioweapons-disinfo.html" class="case-card__link">Russian Propaganda vs. US Intelligence: Debunking the Bioweapons Labs Claim</a></h3>
         <p>A US intelligence document was circulating as "proof" of American bioweapons labs in Ukraine. The document is real — what it actually says is the opposite. A step-by-step OSINT walkthrough.</p>
         <div class="case-card__meta">
           <span class="case-date">Jun 13, 2026 · 904 Likes · 284 RT</span>
@@ -410,9 +423,9 @@
       </article>
 
       <!-- 4 — Jun 1, 2026 -->
-      <article data-tags="iran-usa" class="case-card reveal reveal-delay-1" onclick="window.location.href='case-studies/space-force-iran.html'" style="cursor:pointer;">
+      <article data-tags="iran-usa" class="case-card reveal reveal-delay-1">
         <div class="case-tag">Iran War · Space</div>
-        <h3>The Space Force Is Fighting Iran. There's Nothing to Show for It.</h3>
+        <h3><a href="case-studies/space-force-iran.html" class="case-card__link">The Space Force Is Fighting Iran. There's Nothing to Show for It.</a></h3>
         <p>The system that did the most to keep Gulf bases standing runs in geosynchronous orbit — and there is nothing to point a camera at.</p>
         <div class="case-card__meta">
           <span class="case-date">Jun 1, 2026 · Substack</span>
@@ -421,9 +434,9 @@
       </article>
 
       <!-- 5 — May 20, 2026 -->
-      <article data-tags="nato" class="case-card reveal reveal-delay-2" onclick="window.location.href='case-studies/baltic-defense.html'" style="cursor:pointer;">
+      <article data-tags="nato" class="case-card reveal reveal-delay-2">
         <div class="case-tag">NATO · Baltics</div>
-        <h3>The Baltic Defense Problem: How Estonia, Latvia &amp; Lithuania Are Preparing</h3>
+        <h3><a href="case-studies/baltic-defense.html" class="case-card__link">The Baltic Defense Problem: How Estonia, Latvia &amp; Lithuania Are Preparing</a></h3>
         <p>The 2016 RAND simulation showed Russian forces could reach Tallinn or Riga in 60–72 hours. What has changed since? A breakdown of Baltic defense posture.</p>
         <div class="case-card__meta">
           <span class="case-date">May 20, 2026 · 208 Likes · 56 RT</span>
@@ -432,9 +445,9 @@
       </article>
 
       <!-- 6 — May 20, 2026 -->
-      <article data-tags="nato" class="case-card reveal reveal-delay-1" onclick="window.location.href='case-studies/nato-72-hours-baltic.html'" style="cursor:pointer;">
+      <article data-tags="nato" class="case-card reveal reveal-delay-1">
         <div class="case-tag">NATO · Baltic Defense</div>
-        <h3>The First 72 Hours: Anatomy of the War NATO Plans to Never Fight</h3>
+        <h3><a href="case-studies/nato-72-hours-baltic.html" class="case-card__link">The First 72 Hours: Anatomy of the War NATO Plans to Never Fight</a></h3>
         <p>A scenario built from public wargames: what a Russian Baltic offensive looks like phase by phase, and where deterrence holds or breaks.</p>
         <div class="case-card__meta">
           <span class="case-date">May 20, 2026 · Substack</span>
@@ -443,9 +456,9 @@
       </article>
 
       <!-- 7 — May 12, 2026 -->
-      <article data-tags="iran-usa asia" class="case-card reveal reveal-delay-2" onclick="window.location.href='case-studies/russia-china-iran-triangle.html'" style="cursor:pointer;">
+      <article data-tags="iran-usa asia" class="case-card reveal reveal-delay-2">
         <div class="case-tag">Strategic Analysis</div>
-        <h3>The Russia-China-Iran Triangle</h3>
+        <h3><a href="case-studies/russia-china-iran-triangle.html" class="case-card__link">The Russia-China-Iran Triangle</a></h3>
         <p>What 74 days of the Iran war reveal about Russia's $9B/month windfall, China's discounted oil play, and Iran's role as the shared infrastructure of the axis.</p>
         <div class="case-card__meta">
           <span class="case-date">May 12, 2026 · Substack</span>
@@ -454,9 +467,9 @@
       </article>
 
       <!-- 8 — Apr 24, 2026 -->
-      <article data-tags="iran-usa asia" class="case-card reveal reveal-delay-1" onclick="window.location.href='case-studies/china-iran.html'" style="cursor:pointer;">
+      <article data-tags="iran-usa asia" class="case-card reveal reveal-delay-1">
         <div class="case-tag">China · Iran</div>
-        <h3>How China Is Actually Helping Iran in This War</h3>
+        <h3><a href="case-studies/china-iran.html" class="case-card__link">How China Is Actually Helping Iran in This War</a></h3>
         <p>The US Navy intercepted the Iranian container ship MV Touska. A look at how China uses civilian and commercial channels to provide strategic support to Iran.</p>
         <div class="case-card__meta">
           <span class="case-date">Apr 24, 2026 · 90 Likes · 21.6K Views</span>
@@ -465,9 +478,9 @@
       </article>
 
       <!-- 9 — Sep 28, 2025 -->
-      <article data-tags="nato" class="case-card reveal reveal-delay-2" onclick="window.location.href='case-studies/nato-drones.html'" style="cursor:pointer;">
+      <article data-tags="nato" class="case-card reveal reveal-delay-2">
         <div class="case-tag">NATO · Air Defense</div>
-        <h3>Over Denmark and Poland: NATO's Drone Defense Reality</h3>
+        <h3><a href="case-studies/nato-drones.html" class="case-card__link">Over Denmark and Poland: NATO's Drone Defense Reality</a></h3>
         <p>Russian drone violations of NATO airspace and the uncomfortable truth about the alliance's current drone defense capabilities.</p>
         <div class="case-card__meta">
           <span class="case-date">Sep 28, 2025 · 316 Likes · 105 RT</span>
@@ -476,10 +489,10 @@
       </article>
 
       <!-- 10 — Jun 27, 2025 -->
-      <article data-tags="asia" class="case-card reveal reveal-delay-1" onclick="window.location.href='case-studies/cambodia-thailand.html'" style="cursor:pointer;">
+      <article data-tags="asia" class="case-card reveal reveal-delay-1">
         <div class="case-tag">Asia · Border Conflict</div>
-        <h3>Cambodia vs. Thailand: Border Tensions, History, and What's Really at Stake</h3>
-        <p>Soldier clashes, closed checkpoints, leaked calls — to understand the current crisis you need the full historical context. A 24-part deep dive.</p>
+        <h3><a href="case-studies/cambodia-thailand.html" class="case-card__link">Cambodia vs. Thailand: Border Tensions, History, and What's Really at Stake</a></h3>
+        <p>Soldier clashes, closed checkpoints, leaked calls — to understand the 2025 crisis you need the full historical context. A 24-part deep dive.</p>
         <div class="case-card__meta">
           <span class="case-date">Jun 27, 2025 · 922 Likes · 237 RT · 216K Views</span>
           <div class="case-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
@@ -487,9 +500,9 @@
       </article>
 
       <!-- 11 — May 27, 2025 -->
-      <article data-tags="asia" class="case-card reveal reveal-delay-2" onclick="window.location.href='case-studies/rare-earths.html'" style="cursor:pointer;">
+      <article data-tags="asia" class="case-card reveal reveal-delay-2">
         <div class="case-tag">Resources · China</div>
-        <h3>Rare Earths: Abundant Resources, Strategic Dependencies</h3>
+        <h3><a href="case-studies/rare-earths.html" class="case-card__link">Rare Earths: Abundant Resources, Strategic Dependencies</a></h3>
         <p>Despite widespread global deposits, China dominates rare earth refining. The technology, the geography, and the geopolitical leverage explained.</p>
         <div class="case-card__meta">
           <span class="case-date">May 27, 2025 · 203 Likes · 52 RT</span>
@@ -498,9 +511,9 @@
       </article>
 
       <!-- 12 — Mar 30, 2025 -->
-      <article data-tags="iran-usa" class="case-card reveal reveal-delay-1" onclick="window.location.href='case-studies/iran-nuclear.html'" style="cursor:pointer;">
+      <article data-tags="iran-usa" class="case-card reveal reveal-delay-1">
         <div class="case-tag">Iran · Nuclear</div>
-        <h3>Iran's Nuclear Program: How It Works, Key Sites &amp; What Happens If Attacked</h3>
+        <h3><a href="case-studies/iran-nuclear.html" class="case-card__link">Iran's Nuclear Program: How It Works, Key Sites &amp; What Happens If Attacked</a></h3>
         <p>Structure, key facilities, enrichment levels, and the strategic implications of a military strike — all mapped from open sources.</p>
         <div class="case-card__meta">
           <span class="case-date">Mar 30, 2025 · 2.1K Likes · 406 RT</span>
@@ -509,15 +522,37 @@
       </article>
 
       <!-- 13 — Mar 29, 2025 -->
-      <article data-tags="nato" class="case-card reveal reveal-delay-2" onclick="window.location.href='case-studies/arctic.html'" style="cursor:pointer;">
+      <article data-tags="nato" class="case-card reveal reveal-delay-2">
         <div class="case-tag">Arctic · NATO</div>
-        <h3>The European Arctic: A Cold Battleground for NATO and Russia</h3>
+        <h3><a href="case-studies/arctic.html" class="case-card__link">The European Arctic: A Cold Battleground for NATO and Russia</a></h3>
         <p>Military competition in the High North — where NATO and Russia are vying for strategic dominance in one of the world's most contested and underreported regions.</p>
         <div class="case-card__meta">
           <span class="case-date">Mar 29, 2025 · 221 Likes · 43.4K Views</span>
           <div class="case-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
         </div>
       </article>
+
+      <p class="case-grid__empty" id="case-grid-empty">No articles match this filter.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     NEWSLETTER — Substack signup
+     ============================================================ -->
+<section id="newsletter" class="newsletter">
+  <div class="container">
+    <div class="newsletter__inner reveal">
+      <div class="newsletter__text">
+        <div class="section-label">Newsletter</div>
+        <h2 class="section-title">The long-form analysis, by email</h2>
+        <p>Threads on X move fast. The full analyses, with maps, data and sources, go out on Substack. Subscribe and they land in your inbox; you can unsubscribe at any time.</p>
+        <a href="https://insidergeo.substack.com/" target="_blank" rel="noopener" class="newsletter__more">Browse past issues on Substack →</a>
+      </div>
+      <div class="newsletter__embed">
+        <iframe src="https://insidergeo.substack.com/embed" title="Subscribe to GeoInsider on Substack" width="480" height="320" loading="lazy" frameborder="0" scrolling="no"></iframe>
+      </div>
     </div>
   </div>
 </section>
@@ -532,7 +567,7 @@
     <div class="section-header reveal">
       <div class="section-label">All Analyses</div>
       <h2 class="section-title">Analysis Archive</h2>
-      <p class="section-desc">Every thread, report, and OSINT brief — filterable by region, conflict, and topic.</p>
+      <p class="section-desc">Selected threads, reports and OSINT briefs from 2024–2025, filterable by topic. Newer work is in the case studies above.</p>
     </div>
 
     <div class="archive-filters reveal">
@@ -703,9 +738,9 @@
         </blockquote>
 
         <div class="about__body reveal">
-          <p><strong>GeoInsider</strong> is an independent geopolitical intelligence project built by a small team of analysts and researchers. We run <a href="https://x.com/InsiderGeo" target="_blank" rel="noopener" style="color:var(--color-primary);font-weight:600;">@InsiderGeo</a> on X — over <strong>81K followers</strong> — with an active community on Substack and Discord.</p>
+          <p><strong>GeoInsider</strong> is an independent geopolitical intelligence project built by a small team of analysts and researchers. We run <a href="https://x.com/InsiderGeo" target="_blank" rel="noopener" style="color:var(--color-primary);font-weight:600;">@InsiderGeo</a> on X — over <strong>89K followers</strong> — with an active community on Substack and Discord.</p>
           <p>Our team combines backgrounds in geopolitical analysis, OSINT research, and military history. We have published articles on military history and conducted independent research at military archives in Italy and abroad. We cover geopolitical risk, military affairs, maritime security, conflict monitoring, and strategic forecasting across every major region — with no geographic tunnel vision.</p>
-          <p>GeoInsider is built around one principle: clarity under uncertainty. We distinguish verified facts from probability assessments, propaganda from analysis, and speculation from evidence. We publish in English and Italian, and we are committed to making complex geopolitical dynamics accessible without sacrificing accuracy.</p>
+          <p>GeoInsider is built around one principle: clarity under uncertainty. We distinguish verified facts from probability assessments, propaganda from analysis, and speculation from evidence. We publish in English, and we are committed to making complex geopolitical dynamics accessible without sacrificing accuracy.</p>
           <p>The long-term vision is to grow GeoInsider into a respected independent intelligence brand — integrating public OSINT content, premium reports, strategic briefings, and B2B risk intelligence, independent of social media algorithms.</p>
           <p>© <span class="js-year">2026</span> GeoInsider. All rights reserved. GeoInsider™ is an independent publication covering geopolitics, defense, security, and open-source intelligence.</p>
         </div>
@@ -766,7 +801,7 @@
               </div>
               <div>
                 <div class="profile-row__label">Languages</div>
-                <div class="profile-row__value">English · Italian</div>
+                <div class="profile-row__value">English</div>
               </div>
             </div>
 
@@ -785,8 +820,8 @@
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
               </div>
               <div>
-                <div class="profile-row__label">Monitoring Frequency</div>
-                <div class="profile-row__value">Every 2 hours during active conflicts</div>
+                <div class="profile-row__label">Monitoring</div>
+                <div class="profile-row__value">Daily, live coverage during major events</div>
               </div>
             </div>
 
@@ -795,7 +830,6 @@
               <span class="tool-tag">Telegram</span>
               <span class="tool-tag">ADS-B Exchange</span>
               <span class="tool-tag">MarineTraffic</span>
-              <span class="tool-tag">Planet Labs</span>
               <span class="tool-tag">Sentinel Hub</span>
               <span class="tool-tag">RAND</span>
               <span class="tool-tag">IISS</span>
@@ -895,32 +929,32 @@
       <div class="method-card reveal">
         <div class="method-card__number">01</div>
         <h3>Multi-Source Verification</h3>
-        <p>Every claim requires corroboration from a minimum of three independent sources before publication. Single-source reporting is flagged explicitly as unverified.</p>
+        <p>Attributed claims are checked against the primary source before publication: the official statement, the original document, the first-hand footage. When a claim rests on a single source, we say so. A lone Telegram aggregator is reported as unconfirmed, never as breaking news.</p>
       </div>
       <div class="method-card reveal reveal-delay-1">
         <div class="method-card__number">02</div>
         <h3>Geolocation & Imagery</h3>
-        <p>Satellite imagery from Planet Labs and Sentinel Hub, cross-referenced with ground-level OSINT, to physically locate and verify reported events and damage assessments.</p>
+        <p>Where an event can be located, footage is geolocated and checked against open satellite imagery and ground-level OSINT before we describe what happened and where.</p>
       </div>
       <div class="method-card reveal reveal-delay-2">
         <div class="method-card__number">03</div>
         <h3>Real-Time Monitoring</h3>
-        <p>During active conflicts, primary source channels are checked every two hours. Telegram networks, flight trackers, and maritime AIS feeds are monitored in parallel.</p>
+        <p>During active conflicts we follow primary channels, Telegram networks, ADS-B flight tracking and maritime AIS through the day, and we keep separate conflict chains apart so that one story does not bleed into another.</p>
       </div>
       <div class="method-card reveal">
         <div class="method-card__number">04</div>
         <h3>Uncertainty is Explicit</h3>
-        <p>Claims are graded by confidence level. Unverified, probable, and confirmed are each labelled distinctly. GeoInsider never presents ambiguity as fact.</p>
+        <p>We keep six things apart: confirmed facts, statements by governments and other actors, reported but unverified information, our own inferences, scenarios and probability assessments, and propaganda. Where the evidence is missing, we say it is missing.</p>
       </div>
       <div class="method-card reveal reveal-delay-1">
         <div class="method-card__number">05</div>
         <h3>Transparent Corrections</h3>
-        <p>When errors are identified, corrections are published with equal prominence to the original claim. Source credibility is continuously reassessed.</p>
+        <p>When we get something wrong, we correct it publicly and say what changed. Every error is also a check on the sources behind it, and their credibility is reassessed accordingly.</p>
       </div>
       <div class="method-card reveal reveal-delay-2">
         <div class="method-card__number">06</div>
         <h3>Academic Cross-Reference</h3>
-        <p>Long-form analyses are grounded in peer-reviewed literature from RAND, IISS, JSTOR, and academic databases — differentiating strategic analysis from real-time reporting.</p>
+        <p>Long-form analyses draw on think-tank research (RAND, IISS) and academic literature where it exists, and they are kept distinct from real-time reporting.</p>
       </div>
     </div>
 
@@ -977,12 +1011,12 @@
     <div class="reach-grid">
       <div class="reach-card reveal">
         <div class="reach-card__icon">𝕏</div>
-        <div class="reach-card__num" data-count="81" data-suffix=".3K">81.3K</div>
+        <div class="reach-card__num" data-count="89" data-suffix=".1K">89.1K</div>
         <div class="reach-card__label">X / Twitter Followers</div>
       </div>
       <div class="reach-card reveal reveal-delay-1">
         <div class="reach-card__icon">📊</div>
-        <div class="reach-card__num" data-count="25" data-suffix=".7K">25.7K</div>
+        <div class="reach-card__num" data-count="26" data-suffix=".4K">26.4K</div>
         <div class="reach-card__label">Total Posts</div>
       </div>
       <div class="reach-card reveal reveal-delay-2">
@@ -1014,8 +1048,8 @@
             </div>
           </div>
           <div class="x-card__right">
-            <div class="x-card__stat"><strong>81.3K</strong><span>Followers</span></div>
-            <div class="x-card__stat"><strong>25.7K</strong><span>Posts</span></div>
+            <div class="x-card__stat"><strong>89.1K</strong><span>Followers</span></div>
+            <div class="x-card__stat"><strong>26.4K</strong><span>Posts</span></div>
             <div class="x-follow-btn">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.741l7.732-8.835L2.25 2.25h7.261l4.261 5.631zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
               Follow on X
@@ -1190,7 +1224,15 @@
         </div>
       </div>
 
-      <form id="contact-form" class="contact__form reveal" novalidate>
+      <!-- To deliver messages straight to your inbox, create a free form on formspree.io and paste
+           its URL into data-endpoint (e.g. https://formspree.io/f/abcdwxyz). While data-endpoint
+           is empty, the form opens the visitor's email app with the message ready to send. -->
+      <form id="contact-form" class="contact__form reveal" method="POST" data-endpoint="" data-fallback-email="info@insidergeo.com" novalidate>
+        <input type="hidden" name="_subject" value="New message from insidergeo.com" />
+        <div class="form-hp" aria-hidden="true">
+          <label for="website">Leave this field empty</label>
+          <input type="text" id="website" name="_gotcha" tabindex="-1" autocomplete="off" />
+        </div>
         <div class="form-row">
           <div class="form-group">
             <label for="name">Name</label>
@@ -1220,6 +1262,7 @@
           <textarea id="message" name="message" placeholder="Describe your inquiry…" required></textarea>
         </div>
         <button type="submit" class="form-submit">Send Message</button>
+        <p class="form-status" role="status" aria-live="polite"></p>
       </form>
 
     </div>
@@ -1240,6 +1283,7 @@
       </div>
       <nav class="footer__links" aria-label="Footer navigation">
         <a href="#case-studies">Case Studies</a>
+        <a href="#newsletter">Newsletter</a>
         <a href="#archive">Archive</a>
         <a href="#vision">Vision</a>
         <a href="#methodology">Methodology</a>

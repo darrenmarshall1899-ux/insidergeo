@@ -162,22 +162,79 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
   counters.forEach(c => io.observe(c));
 })();
 
-/* === CONTACT FORM (mock submit) === */
+/* === CONTACT FORM ===
+   data-endpoint set (e.g. a Formspree URL) → the message is POSTed there.
+   data-endpoint empty → the visitor's email app opens with the message pre-filled.
+   Success is shown only when the endpoint confirms delivery. */
 (function () {
   const form = document.querySelector('#contact-form');
   if (!form) return;
-  form.addEventListener('submit', e => {
+
+  const btn      = form.querySelector('.form-submit');
+  const status   = form.querySelector('.form-status');
+  const endpoint = (form.dataset.endpoint || '').trim();
+  const inbox    = form.dataset.fallbackEmail || 'info@insidergeo.com';
+  const label    = btn.textContent;
+  const field    = id => form.querySelector('#' + id);
+
+  function setStatus(msg, kind) {
+    if (!status) return;
+    status.textContent = msg;
+    status.className = 'form-status' + (kind ? ' form-status--' + kind : '');
+  }
+
+  form.addEventListener('submit', async e => {
     e.preventDefault();
-    const btn = form.querySelector('.form-submit');
-    btn.textContent = 'Message Sent ✓';
-    btn.style.background = 'var(--color-success)';
+
+    const trap = form.querySelector('[name="_gotcha"]');
+    if (trap && trap.value) return;               // filled by a bot
+
+    const name    = field('name').value.trim();
+    const org     = field('org').value.trim();
+    const email   = field('email').value.trim();
+    const message = field('message').value.trim();
+    const typeSel = field('type');
+    const type    = typeSel.value ? typeSel.options[typeSel.selectedIndex].text : 'General';
+
+    if (!name || !email || !message) {
+      setStatus('Please fill in your name, email and message.', 'error');
+      return;
+    }
+    if (!field('email').checkValidity()) {
+      setStatus('That email address does not look right.', 'error');
+      field('email').focus();
+      return;
+    }
+
+    if (!endpoint) {
+      const subject = '[GeoInsider] ' + type + ' — ' + name;
+      const body = 'Name: ' + name + '\nOrganization: ' + (org || '—') + '\nEmail: ' + email +
+                   '\nInquiry type: ' + type + '\n\n' + message;
+      window.location.href = 'mailto:' + inbox + '?subject=' + encodeURIComponent(subject) +
+                             '&body=' + encodeURIComponent(body);
+      setStatus('Your email app should now open with the message ready to send. If nothing happens, write to ' + inbox + '.', 'info');
+      return;
+    }
+
     btn.disabled = true;
-    setTimeout(() => {
-      btn.textContent = 'Send Message';
-      btn.style.background = '';
-      btn.disabled = false;
+    btn.textContent = 'Sending…';
+    setStatus('', '');
+    try {
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' }
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
       form.reset();
-    }, 3000);
+      btn.textContent = 'Message Sent ✓';
+      setStatus('Thanks, your message has been delivered.', 'success');
+      setTimeout(() => { btn.textContent = label; btn.disabled = false; }, 4000);
+    } catch (err) {
+      btn.textContent = label;
+      btn.disabled = false;
+      setStatus('The message could not be sent. Please email ' + inbox + ' directly.', 'error');
+    }
   });
 })();
 

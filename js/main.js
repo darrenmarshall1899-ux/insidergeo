@@ -163,7 +163,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
 })();
 
 /* === CONTACT FORM ===
-   data-endpoint set (e.g. a Formspree URL) → the message is POSTed there.
+   data-endpoint set (Web3Forms) → the message is POSTed there as JSON.
    data-endpoint empty → the visitor's email app opens with the message pre-filled.
    Success is shown only when the endpoint confirms delivery. */
 (function () {
@@ -186,8 +186,8 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
   form.addEventListener('submit', async e => {
     e.preventDefault();
 
-    const trap = form.querySelector('[name="_gotcha"]');
-    if (trap && trap.value) return;               // filled by a bot
+    const trap = form.querySelector('[name="botcheck"]');
+    if (trap && (trap.type === 'checkbox' ? trap.checked : trap.value)) return;   // filled by a bot
 
     const name    = field('name').value.trim();
     const org     = field('org').value.trim();
@@ -220,12 +220,15 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
     btn.textContent = 'Sending…';
     setStatus('', '');
     try {
+      const data = Object.fromEntries(new FormData(form));
+      delete data.botcheck;
       const res = await fetch(endpoint, {
         method: 'POST',
-        body: new FormData(form),
-        headers: { Accept: 'application/json' }
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(data)
       });
-      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const reply = await res.json().catch(() => ({}));
+      if (!res.ok || reply.success === false) throw new Error(reply.message || 'HTTP ' + res.status);
       form.reset();
       btn.textContent = 'Message Sent ✓';
       setStatus('Thanks, your message has been delivered.', 'success');

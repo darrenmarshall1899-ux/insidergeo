@@ -1224,14 +1224,16 @@
         </div>
       </div>
 
-      <!-- To deliver messages straight to your inbox, create a free form on formspree.io and paste
-           its URL into data-endpoint (e.g. https://formspree.io/f/abcdwxyz). While data-endpoint
-           is empty, the form opens the visitor's email app with the message ready to send. -->
-      <form id="contact-form" class="contact__form reveal" method="POST" data-endpoint="" data-fallback-email="info@insidergeo.com" novalidate>
-        <input type="hidden" name="_subject" value="New message from insidergeo.com" />
+      <!-- Messages are delivered by Web3Forms to info@insidergeo.com. The access key is public by
+           design (it only lets this form send to that inbox). If data-endpoint is emptied, the form
+           falls back to opening the visitor's email app with the message ready to send. -->
+      <form id="contact-form" class="contact__form reveal" method="POST" data-endpoint="https://api.web3forms.com/submit" data-fallback-email="info@insidergeo.com" novalidate>
+        <input type="hidden" name="access_key" value="a5f61625-3d37-4774-b17a-41ba9c3d2015" />
+        <input type="hidden" name="subject" value="New message from insidergeo.com" />
+        <input type="hidden" name="from_name" value="insidergeo.com contact form" />
         <div class="form-hp" aria-hidden="true">
-          <label for="website">Leave this field empty</label>
-          <input type="text" id="website" name="_gotcha" tabindex="-1" autocomplete="off" />
+          <label for="botcheck">Leave this box unchecked</label>
+          <input type="checkbox" id="botcheck" name="botcheck" tabindex="-1" autocomplete="off" />
         </div>
         <div class="form-row">
           <div class="form-group">

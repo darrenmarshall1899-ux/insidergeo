@@ -54,12 +54,79 @@
     '<a class="rail-more" href="https://x.com/InsiderGeo" target="_blank" rel="noopener">Follow @InsiderGeo →</a></aside>';
   host.innerHTML = html;
 
-  /* LATEST strip: the next five case studies after the three on the front page, newest first (by card date). */
-  var strip = document.getElementById('latest-strip');
-  if (strip) {
-    var dated = all.map(function (d, i) { var t = Date.parse(d.date); return { d: d, t: isNaN(t) ? -Infinity : t, i: i }; });
-    dated.sort(function (a, b) { return (b.t - a.t) || (a.i - b.i); });
-    strip.innerHTML = dated.slice(3, 8).map(function (x) { return story(x.d, 'story--compact', false, false, 'li').replace('<strong>GeoInsider</strong> · ', ''); }).join('');
+  /* EXPLORE BY REGION — tiles built from each card's data-region (keyword fallback for new cards).
+     Europe & Russia first, then the others; a click filters the case studies grid. */
+  var REGIONS = [
+    { id: 'europe-russia', name: 'Europe & Russia', kw: /russia|nato|europe|\beu\b|baltic|ukrain|romania|moldova|poland|denmark|france|spain|germany|italy|balkan|black sea|kremlin/i },
+    { id: 'middle-east',   name: 'Middle East',     kw: /iran|iraq|israel|gaza|lebanon|syria|yemen|houthi|hormuz|gulf|saudi|oman|middle east|red sea/i },
+    { id: 'asia-pacific',  name: 'Asia & Pacific',  kw: /china|japan|taiwan|korea|india|pakistan|afghan|taliban|asia|pacific|cambodia|thailand|philippin/i },
+    { id: 'africa',        name: 'Africa',          kw: /africa|sahel|mali|libya|sudan|niger|morocco|ceuta|somalia|ethiopia/i },
+    { id: 'americas',      name: 'Americas',        kw: /venezuela|cuba|mexico|brazil|latin america|canada|panama|colombia/i },
+    { id: 'arctic',        name: 'Arctic',          kw: /arctic|greenland|svalbard/i }
+  ];
+  function regionsOf(card) {
+    var r = (card.getAttribute('data-region') || '').trim();
+    if (r) return r.split(/\s+/);
+    var tag = (card.querySelector('.case-tag') || {}).textContent || '';
+    var found = REGIONS.filter(function (R) { return R.kw.test(tag); }).map(function (R) { return R.id; });
+    card.setAttribute('data-region', found.join(' '));
+    return found;
+  }
+  var regionHost = document.getElementById('regions-grid');
+  if (regionHost) {
+    var byRegion = {};
+    cards.forEach(function (card, i) {
+      regionsOf(card).forEach(function (id) { (byRegion[id] = byRegion[id] || []).push(all[i]); });
+    });
+    regionHost.innerHTML = REGIONS.filter(function (R) { return byRegion[R.id]; }).map(function (R) {
+      var list = byRegion[R.id], top = list[0], n = list.length;
+      var pic = list.filter(function (d) { return d.img; })[0] || top;
+      return '<a class="region" href="#case-studies" data-region="' + R.id + '" data-name="' + esc(R.name) + '">' +
+        (pic.img ? '<span class="region__media"><img src="' + esc(pic.img) + '" alt="" loading="lazy" /></span>'
+                 : '<span class="region__media case-card__media--type"><span>' + esc(top.type || R.name) + '</span></span>') +
+        '<span class="region__name">' + esc(R.name) + '</span>' +
+        '<span class="region__count">' + n + (n === 1 ? ' analysis' : ' analyses') + '</span>' +
+        '<span class="region__latest"><b>Latest</b> ' + esc(top.title) + '</span></a>';
+    }).join('');
+
+    var filterBar = document.getElementById('case-filter');
+    var empty = document.getElementById('case-grid-empty');
+    function clearRegion() {
+      var chip = filterBar && filterBar.querySelector('.case-filter__region');
+      if (chip) chip.remove();
+    }
+    function applyRegion(id, name) {
+      var visible = 0;
+      cards.forEach(function (card) {
+        var on = regionsOf(card).indexOf(id) !== -1;
+        card.classList.toggle('is-hidden', !on);
+        if (on) visible++;
+      });
+      if (empty) empty.classList.toggle('is-visible', visible === 0);
+      if (filterBar) {
+        filterBar.querySelectorAll('.case-filter__btn').forEach(function (b) { b.classList.remove('is-active'); });
+        clearRegion();
+        var chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'case-filter__btn case-filter__region is-active';
+        chip.setAttribute('aria-label', 'Remove region filter: ' + name);
+        chip.textContent = name + ' ×';
+        chip.addEventListener('click', function () {
+          var allBtn = filterBar.querySelector('.case-filter__btn[data-filter="all"]');
+          if (allBtn) allBtn.click(); else clearRegion();
+        });
+        filterBar.appendChild(chip);
+      }
+    }
+    regionHost.addEventListener('click', function (e) {
+      var a = e.target.closest('a.region');
+      if (!a) return;
+      applyRegion(a.getAttribute('data-region'), a.getAttribute('data-name'));
+    });
+    if (filterBar) filterBar.addEventListener('click', function (e) {
+      var b = e.target.closest('.case-filter__btn');
+      if (b && !b.classList.contains('case-filter__region')) clearRegion();
+    });
   }
 })();
 

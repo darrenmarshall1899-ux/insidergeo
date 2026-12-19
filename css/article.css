@@ -1,0 +1,116 @@
+/* ============================================================
+   GEOINSIDER — article pages (loaded after each page's own <style>)
+   Editorial reading layout: serif prose, ruled hero, quiet captions.
+   ============================================================ */
+
+.article-hero {
+  padding: clamp(2rem, 5vw, 3.5rem) 0 clamp(1.75rem, 4vw, 2.75rem);
+  border-bottom: 1px solid var(--color-divider);
+}
+.article-hero .article-back {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  font-family: var(--font-ui); font-size: var(--text-xs); font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--color-text-muted); margin-bottom: var(--space-6);
+}
+.article-hero .article-back:hover { color: var(--color-primary); }
+
+.article-tag {
+  display: block; background: none; border: 0; border-radius: 0; padding: 0;
+  font-family: var(--font-ui); font-size: 0.75rem; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-primary);
+  margin-bottom: var(--space-4);
+}
+.article-hero h1 {
+  font-family: var(--font-serif); font-weight: 600;
+  font-size: clamp(2rem, 1.3rem + 2.8vw, 3.375rem);
+  line-height: 1.06; letter-spacing: -0.022em;
+  max-width: 22ch; margin-bottom: var(--space-5);
+}
+.article-subtitle, .article-deck {
+  font-family: var(--font-serif); font-size: var(--text-lg); line-height: 1.5;
+  color: var(--color-text-muted); max-width: 60ch; margin-bottom: var(--space-5);
+}
+.article-meta {
+  display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2) var(--space-3);
+  font-family: var(--font-ui); font-size: var(--text-xs); color: var(--color-text-muted);
+  letter-spacing: 0.02em; padding-top: var(--space-4); border-top: 1px solid var(--color-rule);
+}
+.article-meta > span:first-child { color: var(--color-text); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.article-meta .meta-sep { color: var(--color-text-faint); }
+
+.article-cover { margin-top: var(--space-8); border-radius: 0; max-height: 560px; }
+
+.article-body { padding: clamp(2rem, 5vw, 3.5rem) 0 var(--space-20); }
+.article-content { max-width: 700px; }
+
+/* Prose: serif reading text */
+.prose-section p, .prose-block p, .prose p, .tweet-block p, .article-lede {
+  font-family: var(--font-serif);
+}
+.prose-section p, .prose-block p, .prose p, .tweet-block p {
+  font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem); line-height: 1.7; color: var(--color-text);
+}
+.prose-section li, .prose-block li, .prose li { font-family: var(--font-serif); font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem); line-height: 1.65; }
+.prose-section a, .prose-block a, .prose a, .tweet-block a { color: var(--color-primary); text-decoration: underline; text-underline-offset: 2px; }
+.prose-section h2, .prose-block h2, .prose h2 {
+  font-family: var(--font-serif); font-size: clamp(1.5rem, 1.25rem + 0.9vw, 1.875rem); font-weight: 600;
+  letter-spacing: -0.012em; line-height: 1.15; margin-top: var(--space-12); margin-bottom: var(--space-4);
+}
+.prose-section h3, .prose-block h3, .prose h3 { font-family: var(--font-serif); font-weight: 600; }
+
+.article-lede {
+  font-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem); line-height: 1.55; font-style: normal;
+  color: var(--color-text); border-bottom: 1px solid var(--color-divider);
+}
+/* drop cap on the opening paragraph of Substack-style articles */
+.article-lede::first-letter {
+  float: left; font-size: 3.6em; line-height: 0.82; font-weight: 600;
+  padding: 0.06em 0.1em 0 0; color: var(--color-primary);
+}
+
+/* Figures: no rounded cards; caption sits below, centered, small, in the UI face */
+.article-img, .tweet-block .tweet-img, .prose-img, .article-cover { border-radius: 0; }
+.article-img { margin: var(--space-8) 0 var(--space-10); background: transparent; }
+.article-img img { background: var(--color-surface-offset); }
+.article-img figcaption, .prose-img figcaption, .tweet-img figcaption {
+  font-family: var(--font-ui); font-size: 0.8125rem; font-style: normal; line-height: 1.5;
+  color: var(--color-text-muted); text-align: center;
+  padding: var(--space-3) var(--space-4) 0; border-top: 0;
+  max-width: 60ch; margin-inline: auto;
+}
+
+.pull-quote {
+  margin: var(--space-10) 0; padding: var(--space-2) 0 var(--space-2) var(--space-6);
+  background: none; border-left: 4px solid var(--color-primary); border-radius: 0;
+}
+.pull-quote p {
+  font-family: var(--font-serif); font-style: italic; font-weight: 500;
+  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem); line-height: 1.35;
+}
+
+.note-box, .verdict-box, .stats-box, .names-box, .ships-box, .attention-banner {
+  border-radius: 0 !important; border: 0 !important; border-top: 3px solid var(--color-rule) !important;
+  background: var(--color-surface-offset) !important;
+}
+.note-box h3 { font-family: var(--font-ui); letter-spacing: 0.12em; }
+.note-box p, .note-box li { font-family: var(--font-serif); font-size: 1rem; }
+
+.tweet-block { border-bottom-color: var(--color-divider); }
+
+.article-source {
+  font-family: var(--font-ui); font-size: var(--text-sm);
+  border-top: 1px solid var(--color-rule);
+}
+.article-source a { color: var(--color-primary); }
+.article-nav-bottom { border-top: 3px solid var(--color-rule); }
+.article-nav-bottom a {
+  font-family: var(--font-serif); font-size: 1.125rem; font-weight: 600; color: var(--color-text);
+  line-height: 1.3;
+}
+.article-nav-bottom a:hover { color: var(--color-primary); }
+
+@media (max-width: 640px) {
+  .article-hero h1 { font-size: clamp(1.75rem, 7vw, 2.25rem); max-width: none; }
+  .article-lede::first-letter { font-size: 3.1em; }
+}

@@ -1,100 +1,57 @@
 /* ============================================================
-   INSIDERGEO — Main JS
+   GEOINSIDER — homepage scripts
+   (theme, nav and menu live in js/site.js)
    ============================================================ */
 
-/* === DARK MODE TOGGLE === */
+/* === FRONT PAGE ===
+   The lead package is built from the first cards of the case-study index,
+   so a new article only needs a new card at the top of #case-grid. */
 (function () {
-  const root = document.documentElement;
-  const btn  = document.querySelector('[data-theme-toggle]');
-  let theme  = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  root.setAttribute('data-theme', theme);
-  updateIcon();
+  var host = document.getElementById('front-grid');
+  var grid = document.getElementById('case-grid');
+  if (!host || !grid) return;
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('article.case-card'));
+  if (!cards.length) return;
 
-  function updateIcon() {
-    if (!btn) return;
-    btn.setAttribute('aria-label', 'Switch to ' + (theme === 'dark' ? 'light' : 'dark') + ' mode');
-    btn.innerHTML = theme === 'dark'
-      ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>'
-      : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function data(card) {
+    var a = card.querySelector('a.case-card__link');
+    var img = card.querySelector('.case-card__media img');
+    var type = card.querySelector('.case-card__media--type span');
+    var tag = (card.querySelector('.case-tag') || {}).textContent || '';
+    var p = card.querySelector('p');
+    var date = (card.querySelector('.case-date') || {}).textContent || '';
+    return {
+      href: a ? a.getAttribute('href') : '#',
+      title: a ? a.textContent.trim() : '',
+      kicker: tag.split('·').slice(0, 2).map(function (s) { return s.trim(); }).join(' · '),
+      dek: p ? p.textContent.trim() : '',
+      date: date.split('·')[0].trim(),
+      img: img ? img.getAttribute('src') : '',
+      alt: img ? (img.getAttribute('alt') || '') : '',
+      type: type ? type.textContent : ''
+    };
   }
-
-  if (btn) {
-    btn.addEventListener('click', () => {
-      theme = theme === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', theme);
-      updateIcon();
-    });
+  function media(d) {
+    if (d.img) return '<div class="story__media"><img src="' + esc(d.img) + '" alt="' + esc(d.alt) + '" /></div>';
+    return '<div class="story__media case-card__media--type"><span>' + esc(d.type) + '</span></div>';
   }
-})();
-
-/* === NAV SCROLL BEHAVIOUR === */
-(function () {
-  const nav   = document.querySelector('.nav');
-  if (!nav) return;
-  let lastY   = 0;
-  let ticking = false;
-
-  window.addEventListener('scroll', () => {
-    if (!ticking) {
-      requestAnimationFrame(() => {
-        const y = window.scrollY;
-        nav.classList.toggle('nav--scrolled', y > 20);
-        nav.classList.toggle('nav--hidden',   y > lastY && y > 120);
-        lastY   = y;
-        ticking = false;
-      });
-      ticking = true;
-    }
-  }, { passive: true });
-})();
-
-/* === MOBILE HAMBURGER === */
-(function () {
-  const btn    = document.querySelector('.nav__hamburger');
-  const menu   = document.querySelector('.nav__mobile');
-  if (!btn || !menu) return;
-
-  btn.addEventListener('click', () => {
-    const open = menu.classList.toggle('open');
-    btn.setAttribute('aria-expanded', open);
-    // animate lines
-    const spans = btn.querySelectorAll('span');
-    if (open) {
-      spans[0].style.transform = 'translateY(7px) rotate(45deg)';
-      spans[1].style.opacity   = '0';
-      spans[2].style.transform = 'translateY(-7px) rotate(-45deg)';
-    } else {
-      spans.forEach(s => { s.style.transform = ''; s.style.opacity = ''; });
-    }
-  });
-})();
-
-/* === ACTIVE NAV LINK === */
-(function () {
-  const links    = document.querySelectorAll('.nav__links a[href^="#"], .nav__mobile a[href^="#"]');
-  const sections = document.querySelectorAll('section[id]');
-
-  function setActive() {
-    let current = '';
-    sections.forEach(s => {
-      if (window.scrollY >= s.offsetTop - 100) current = s.id;
-    });
-    links.forEach(l => {
-      l.classList.toggle('active', l.getAttribute('href') === '#' + current);
-    });
+  function story(d, cls, withMedia, withDek, tag) {
+    return '<' + tag + ' class="story ' + cls + '">' +
+      (withMedia ? media(d) : '') +
+      '<span class="kicker">' + esc(d.kicker) + '</span>' +
+      '<h3 class="story__title"><a class="story__link" href="' + esc(d.href) + '">' + esc(d.title) + '</a></h3>' +
+      (withDek ? '<p class="story__dek">' + esc(d.dek) + '</p>' : '') +
+      '<div class="byline"><strong>GeoInsider</strong> · ' + esc(d.date) + '</div>' +
+      '</' + tag + '>';
   }
-  window.addEventListener('scroll', setActive, { passive: true });
-  setActive();
-})();
-
-/* === SCROLL REVEAL === */
-(function () {
-  const els = document.querySelectorAll('.reveal');
-  if (!els.length) return;
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
-  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-  els.forEach(el => io.observe(el));
+  var all = cards.map(data);
+  var html = story(all[0], 'story--lead front__lead', true, true, 'article').replace('<h3 class="story__title">', '<h2 class="story__title">').replace('</a></h3>', '</a></h2>');
+  html += '<div class="front__mid">' + all.slice(1, 3).map(function (d) { return story(d, 'story--secondary', true, true, 'article'); }).join('') + '</div>';
+  html += '<aside class="front__latest" aria-label="More recent analysis"><h2 class="rail-title">Latest</h2><ol class="latest-list">' +
+    all.slice(3, 8).map(function (d) { return story(d, 'story--compact', false, false, 'li'); }).join('') +
+    '</ol><a class="rail-more" href="#case-studies">All case studies →</a></aside>';
+  host.innerHTML = html;
 })();
 
 /* === ARCHIVE FILTER === */
@@ -120,46 +77,6 @@
       });
     });
   });
-})();
-
-/* === SMOOTH SCROLL for anchor links === */
-document.querySelectorAll('a[href^="#"]').forEach(a => {
-  a.addEventListener('click', e => {
-    const target = document.querySelector(a.getAttribute('href'));
-    if (target) {
-      e.preventDefault();
-      target.scrollIntoView({ behavior: 'smooth' });
-      // close mobile nav if open
-      const menu = document.querySelector('.nav__mobile');
-      if (menu) menu.classList.remove('open');
-    }
-  });
-});
-
-/* === COUNTER ANIMATION === */
-(function () {
-  const counters = document.querySelectorAll('[data-count]');
-  if (!counters.length) return;
-
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (!e.isIntersecting) return;
-      const el  = e.target;
-      const end = parseInt(el.dataset.count, 10);
-      const dur = 1200;
-      const step = dur / 60;
-      let current = 0;
-      const suffix = el.dataset.suffix || '';
-      const timer = setInterval(() => {
-        current += end / (dur / step);
-        if (current >= end) { current = end; clearInterval(timer); }
-        el.textContent = Math.floor(current).toLocaleString() + suffix;
-      }, step);
-      io.unobserve(el);
-    });
-  }, { threshold: 0.5 });
-
-  counters.forEach(c => io.observe(c));
 })();
 
 /* === CONTACT FORM ===
@@ -241,9 +158,3 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
   });
 })();
 
-/* === COPYRIGHT YEAR — auto-updates on January 1 === */
-(function(){
-  document.querySelectorAll('.js-year').forEach(el => {
-    el.textContent = new Date().getFullYear();
-  });
-})();

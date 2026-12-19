@@ -48,10 +48,19 @@
   var all = cards.map(data);
   var html = story(all[0], 'story--lead front__lead', true, true, 'article').replace('<h3 class="story__title">', '<h2 class="story__title">').replace('</a></h3>', '</a></h2>');
   html += '<div class="front__mid">' + all.slice(1, 3).map(function (d) { return story(d, 'story--secondary', true, true, 'article'); }).join('') + '</div>';
-  html += '<aside class="front__latest" aria-label="More recent analysis"><h2 class="rail-title">Latest</h2><ol class="latest-list">' +
-    all.slice(3, 8).map(function (d) { return story(d, 'story--compact', false, false, 'li'); }).join('') +
-    '</ol><a class="rail-more" href="#case-studies">All case studies →</a></aside>';
+  html += '<aside class="front__latest front__live" id="live-x" aria-label="Live on X">' +
+    '<h2 class="rail-title livex__title"><span class="livex__dot" aria-hidden="true"></span>Live on X</h2>' +
+    '<ol class="livex__rail" id="live-x-list"></ol>' +
+    '<a class="rail-more" href="https://x.com/InsiderGeo" target="_blank" rel="noopener">Follow @InsiderGeo →</a></aside>';
   host.innerHTML = html;
+
+  /* LATEST strip: the five most recent case studies, newest first (by card date). */
+  var strip = document.getElementById('latest-strip');
+  if (strip) {
+    var dated = all.map(function (d, i) { var t = Date.parse(d.date); return { d: d, t: isNaN(t) ? -Infinity : t, i: i }; });
+    dated.sort(function (a, b) { return (b.t - a.t) || (a.i - b.i); });
+    strip.innerHTML = dated.slice(0, 5).map(function (x) { return story(x.d, 'story--compact', false, false, 'li').replace('<strong>GeoInsider</strong> · ', ''); }).join('');
+  }
 })();
 
 /* === ARCHIVE FILTER === */
@@ -187,12 +196,15 @@
       const txt = document.createElement('p'); txt.className = 'livex__text'; txt.textContent = p.text;
       a.appendChild(txt); li.appendChild(time); li.appendChild(a); list.appendChild(li);
     });
-    section.hidden = posts.length === 0;
+  }
+
+  function fallback() {
+    list.innerHTML = '<li class="livex__item livex__item--empty"><p class="livex__text">Real-time updates, breaking news and threads from @InsiderGeo.</p></li>';
   }
 
   const src = section.getAttribute('data-src') || '/api/x-latest';
   fetch(src, { headers: { Accept: 'application/json' } })
     .then(function (r) { return r.ok ? r.json() : { posts: [] }; })
-    .then(function (d) { render(Array.isArray(d.posts) ? d.posts : []); })
-    .catch(function () { section.hidden = true; });
+    .then(function (d) { var p = Array.isArray(d.posts) ? d.posts : []; if (p.length) render(p); else fallback(); })
+    .catch(fallback);
 })();

@@ -54,12 +54,12 @@
     '<a class="rail-more" href="https://x.com/InsiderGeo" target="_blank" rel="noopener">Follow @InsiderGeo →</a></aside>';
   host.innerHTML = html;
 
-  /* LATEST strip: the five most recent case studies, newest first (by card date). */
+  /* LATEST strip: the next five case studies after the three on the front page, newest first (by card date). */
   var strip = document.getElementById('latest-strip');
   if (strip) {
     var dated = all.map(function (d, i) { var t = Date.parse(d.date); return { d: d, t: isNaN(t) ? -Infinity : t, i: i }; });
     dated.sort(function (a, b) { return (b.t - a.t) || (a.i - b.i); });
-    strip.innerHTML = dated.slice(0, 5).map(function (x) { return story(x.d, 'story--compact', false, false, 'li').replace('<strong>GeoInsider</strong> · ', ''); }).join('');
+    strip.innerHTML = dated.slice(3, 8).map(function (x) { return story(x.d, 'story--compact', false, false, 'li').replace('<strong>GeoInsider</strong> · ', ''); }).join('');
   }
 })();
 

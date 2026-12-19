@@ -28,32 +28,41 @@ module.exports = async (req, res) => {
     return res.status(200).json({ ok: false, error: 'not_configured', posts: [] });
   }
 
-  const url = new URL(`https://api.x.com/2/users/${USER_ID}/tweets`);
-  url.searchParams.set('max_results', '10');            // API minimum is 5; 10 leaves room after filtering
-  url.searchParams.set('exclude', 'replies,retweets');
-  url.searchParams.set('tweet.fields', 'created_at,note_tweet');
+  // Threads are self-replies, which exclude=replies does not remove: keep only the first post
+  // of each conversation (id === conversation_id). Fetch a second page only if needed.
+  const fetchPage = async (next) => {
+    const url = new URL(`https://api.x.com/2/users/${USER_ID}/tweets`);
+    url.searchParams.set('max_results', '20');
+    url.searchParams.set('exclude', 'replies,retweets');
+    url.searchParams.set('tweet.fields', 'created_at,note_tweet,conversation_id,referenced_tweets');
+    if (next) url.searchParams.set('pagination_token', next);
+    const r = await fetch(url, { headers: { Authorization: `Bearer ${token}` } });
+    if (!r.ok) { const err = new Error('x_api'); err.status = r.status; throw err; }
+    return r.json();
+  };
 
   try {
-    const r = await fetch(url, { headers: { Authorization: `Bearer ${token}` } });
-    if (!r.ok) {
-      res.setHeader('Cache-Control', 's-maxage=120');
-      return res.status(200).json({ ok: false, error: `x_api_${r.status}`, posts: [] });
+    const heads = [];
+    let next = null;
+    for (let page = 0; page < 2 && heads.length < COUNT; page++) {
+      const data = await fetchPage(next);
+      for (const t of data.data || []) {
+        const isReply = (t.referenced_tweets || []).some(x => x.type === 'replied_to');
+        if (t.conversation_id && t.conversation_id !== t.id) continue;
+        if (isReply) continue;
+        const text = cleanText(t);
+        if (!text) continue;
+        heads.push({ id: t.id, created_at: t.created_at, text, url: `https://x.com/${HANDLE}/status/${t.id}` });
+      }
+      next = data.meta && data.meta.next_token;
+      if (!next) break;
     }
-    const data = await r.json();
-    const posts = (data.data || [])
-      .map(t => ({
-        id: t.id,
-        created_at: t.created_at,
-        text: cleanText(t),
-        url: `https://x.com/${HANDLE}/status/${t.id}`,
-      }))
-      .filter(p => p.text.length > 0)
-      .slice(0, COUNT);
+    const posts = heads.slice(0, COUNT);
 
     res.setHeader('Cache-Control', 's-maxage=600, stale-while-revalidate=3600');
     return res.status(200).json({ ok: true, handle: HANDLE, posts });
   } catch (e) {
-    res.setHeader('Cache-Control', 's-maxage=60');
-    return res.status(200).json({ ok: false, error: 'fetch_failed', posts: [] });
+    res.setHeader('Cache-Control', e.status ? 's-maxage=120' : 's-maxage=60');
+    return res.status(200).json({ ok: false, error: e.status ? `x_api_${e.status}` : 'fetch_failed', posts: [] });
   }
 };

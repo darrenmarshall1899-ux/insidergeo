@@ -158,3 +158,41 @@
   });
 })();
 
+
+/* ============================================================
+   LIVE ON X — fills #live-x from /api/x-latest (Vercel function).
+   The section stays hidden if the API is not configured or fails.
+   ============================================================ */
+(function () {
+  const section = document.getElementById('live-x');
+  const list = document.getElementById('live-x-list');
+  if (!section || !list || !window.fetch) return;
+
+  function ago(iso) {
+    const d = new Date(iso); const s = Math.max(0, (Date.now() - d.getTime()) / 1000);
+    if (s < 3600) return Math.max(1, Math.round(s / 60)) + 'm ago';
+    if (s < 86400) return Math.round(s / 3600) + 'h ago';
+    if (s < 7 * 86400) return Math.round(s / 86400) + 'd ago';
+    return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  }
+
+  function render(posts) {
+    list.textContent = '';
+    posts.forEach(function (p) {
+      const li = document.createElement('li'); li.className = 'livex__item';
+      const time = document.createElement('time'); time.className = 'livex__time';
+      time.dateTime = p.created_at; time.textContent = ago(p.created_at);
+      const a = document.createElement('a'); a.className = 'livex__link';
+      a.href = p.url; a.target = '_blank'; a.rel = 'noopener';
+      const txt = document.createElement('p'); txt.className = 'livex__text'; txt.textContent = p.text;
+      a.appendChild(txt); li.appendChild(time); li.appendChild(a); list.appendChild(li);
+    });
+    section.hidden = posts.length === 0;
+  }
+
+  const src = section.getAttribute('data-src') || '/api/x-latest';
+  fetch(src, { headers: { Accept: 'application/json' } })
+    .then(function (r) { return r.ok ? r.json() : { posts: [] }; })
+    .then(function (d) { render(Array.isArray(d.posts) ? d.posts : []); })
+    .catch(function () { section.hidden = true; });
+})();
